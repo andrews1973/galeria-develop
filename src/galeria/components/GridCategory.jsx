@@ -1,22 +1,33 @@
-import React from 'react'
-import Cards from './Cards'
+import { Cards } from "./Cards";
+export const GridCategory = ({ categoria }) => {
 
-const GridCategory = () => {
+  const fotosApi = [1, 2, 3]
+
+
+  const llamadaApi = () => { }
+
   return (
     <section>
-          <h2>{categoria}</h2>
-          <div className="gridcontainer">
-            {/* consulta fetch -> json con las imagenes  */}
-               {fotosApi.map ((foto)=>{
-                  return (
-                    <Cards />
-                  )
+      <h2>{categoria}</h2>
+      <div className="gridContainer">
 
-                })}
 
-          </div>        
-      </section>
+        {/* consulta fetch -> json con las imagenes  */}
+
+
+        {
+          fotosApi.map((foto) => {
+            return (
+              <Cards 
+                key={foto}
+                foto = {foto}
+              />
+            )
+
+          })
+        }
+
+      </div>
+    </section>
   )
 }
-
-export default GridCategory

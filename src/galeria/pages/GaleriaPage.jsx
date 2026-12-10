@@ -20,7 +20,7 @@ const GaleriaPage = () => {
           categoriasActuales={categorias}
           setCategoriasActuales={setcategorias}
         />
-        no nos hace falta mandar las categorias actuales gracias callback funcional: React te proporciona ya el estado anterior
+        EL PROFE LO HACE ASI PERO no nos hace falta mandar las categorias actuales gracias callback funcional: React te proporciona ya el estado anterior
         cuando el nuevo estado depende del estado anterior, utiliza preferentemente la actualización funcional
         lo puedes ver en el archivo Form.jsx
       */}

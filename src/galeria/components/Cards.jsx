@@ -8,13 +8,16 @@ export const Cards = ({ foto }) => {
     <article>
 
       {/* Título de la fotografía */}
-      <h3>{foto.title}</h3>
+      <h3>Autor: {foto.user.name}</h3>
 
       {/* Aquí mostraremos la imagen de la fotografía */}
-      <div>Imagen foto</div>
+       <div>
+        <img src={foto.urls.small} alt={foto.alt_description || "Fotografía de Unsplash"}/>
+        {/*<img src="" alt="" />*/}
+      </div>
 
       {/* Descripción de la fotografía */}
-      <p>{foto.descripcion}</p>
+      <p>Descripción: {foto.description || foto.alt_description}</p>
 
     </article>
   )

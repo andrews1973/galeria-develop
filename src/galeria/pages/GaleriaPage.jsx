@@ -15,23 +15,14 @@ const GaleriaPage = () => {
 
       <h1>Galeria</h1>
 
-      {/*
-        <Form
-          categoriasActuales={categorias}
-          setCategoriasActuales={setcategorias}
-        />
-        EL PROFE LO HACE ASI PERO no nos hace falta mandar las categorias actuales gracias callback funcional: React te proporciona ya el estado anterior
-        cuando el nuevo estado depende del estado anterior, utiliza preferentemente la actualización funcional
-        lo puedes ver en el archivo Form.jsx
-      */}
-
       {/* 
         Enviamos la función setcategorias al componente Form.
         Así el componente hijo puede solicitar actualizar el estado del padre.
       */}
       <Form
-        setCategoriasActuales={setcategorias}
-      />
+          categoriasActuales={categorias}
+          setCategoriasActuales={setcategorias}
+        />
 
       <section>
 

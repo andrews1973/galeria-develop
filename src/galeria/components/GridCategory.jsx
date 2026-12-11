@@ -12,7 +12,7 @@ export const GridCategory = ({ categoria }) => {
   // Inicialmente tenemos un array vacío.
 
  //  const [fotos, setFotos] = useState([]); descomentar luego
-const fotos = [{id: 1, title: 'titulo1', descripcion: 'descripcion1'},{id: 2, title: 'titulo2', descripcion: 'descripcion2'},{id: 3, title: 'titulo3', descripcion: 'descripcion 3'}];
+const fotos = [{id: 1, title: 'pepito', descripcion: 'descripcion1'},{id: 2, title: 'titulo2', descripcion: 'descripcion2'},{id: 3, title: 'titulo3', descripcion: 'descripcion 3'}];
 
   // Función que realiza la petición a la API de Unsplash.
   /*

@@ -1,101 +1,57 @@
 import { useState, useEffect } from "react";
-
 import { Cards } from "./Cards";
+import { llamadaApi } from "../services/unsplashService";
 
-const API_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
-
-// Componente que recibe la categoría mediante props.
-// Por ejemplo: 'naturaleza'.
+// Recibimos la categoría mediante props.
 export const GridCategory = ({ categoria }) => {
-
-    // Estado donde guardaremos las fotografías recibidas de Unsplash.
-    // Inicialmente tenemos un array vacío.
+    // Estado donde guardamos las fotografías.
     const [fotos, setFotos] = useState([]);
 
-    // Estado que controla si estamos esperando la respuesta de la API.
+    // Estado que controla la carga.
     const [cargando, setCargando] = useState(true);
 
-    // Función que realiza la petición a la API de Unsplash.
-    const llamadaApi = async () => {
-
-        // Activamos el estado de carga al comenzar cada petición.
-        setCargando(true);
-
-        try {
-
-            // Construimos la URL de búsqueda de Unsplash.
-            const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(categoria)}&per_page=10`;
-
-            // Realizamos la petición a la API.
-            const respuesta = await fetch(url, {
-                headers: {
-                    Authorization: `Client-ID ${API_KEY}`
-                }
-            });
-
-            // Comprobamos si la respuesta HTTP ha sido correcta.
-            if (!respuesta.ok) {
-                throw new Error(`Error HTTP: ${respuesta.status}`);
-            }
-
-            // Convertimos la respuesta a JSON.
-            const datos = await respuesta.json();
-
-            console.log(datos);
-
-            // Guardamos las fotografías recibidas en el estado.
-            setFotos(datos.results || []);
-
-        } catch (error) {
-
-            console.error("Error al consultar Unsplash:", error);
-
-            // Si ocurre un error, dejamos el array vacío.
-            setFotos([]);
-
-        } finally {
-
-            // Finalizamos el estado de carga.
-            setCargando(false);
-        }
-
-    };
-
-    // Ejecutamos la petición cuando se monta el componente
-    // y cuando cambia la categoría.
+    // Ejecutamos la petición a la Api tambien cuando cambia la categoría.
     useEffect(() => {
-        llamadaApi();
+        const obtenerFotos = async () => {
+            setCargando(true);
+
+            try {
+                // Recuperamos las fotografías del servicio.
+                const resultados = await llamadaApi(categoria);
+
+                // Guardamos las fotografías en el estado.
+                setFotos(resultados);
+            } catch (error) {
+                // Gestionamos posibles errores. Si hay error seteamos una array vacio
+                console.error("Error al consultar Unsplash:", error);
+                setFotos([]);
+            } finally {
+                // Finalizamos la carga.
+                setCargando(false);
+            }
+        };
+
+        obtenerFotos();
     }, [categoria]);
 
     return (
         <section>
-
-            {/* Mostramos el nombre de la categoría recibida mediante props */}
+            {/* Mostramos la categoría */}
             <h2>{categoria}</h2>
 
+            {/* Indicamos que estamos cargando, si cargarndo es true mostramos el texto */}
             {cargando && <p>Cargando fotos...</p>}
 
+            {/* Mostramos otro mensaje si cargando es truy y si no hay fotografías */}
             {!cargando && fotos.length === 0 && (
                 <p>No se han encontrado fotografías.</p>
             )}
 
             <div className="gridContainer">
-
-                {
-                    // Recorremos el array fotos utilizando map().
-                    // Por cada fotografía generamos un componente Cards.
-                    fotos.map((foto) => {
-
-                        // Pasamos el objeto completo de la fotografía mediante props.
-                        return (
-                            <Cards
-                                key={foto.id}
-                                foto={foto}
-                            />
-                        );
-                    })
-                }
-
+                {/* Recorremos las fotografías y generamos una tarjeta, le pasamos la key y el objeto foto */}
+                {fotos.map((foto) => (
+                    <Cards key={foto.id} foto={foto} />
+                ))}
             </div>
         </section>
     );

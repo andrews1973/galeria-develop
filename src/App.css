@@ -217,7 +217,7 @@ footer {
    ESCRITORIO
 ========================= */
 
-@media (min-width: 1000px) {
+@media (min-width: 1024px) {
     .gridContainer {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -229,7 +229,7 @@ footer {
 
 /* PANTALLAS GRANDES */
 
-@media (min-width: 1300px) {
+@media (min-width: 1400px) {
     .gridContainer {
         grid-template-columns: repeat(4, 1fr);
     }

@@ -199,7 +199,7 @@ footer {
    TABLET
 ========================= */
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
     form {
         flex-direction: row;
     }
